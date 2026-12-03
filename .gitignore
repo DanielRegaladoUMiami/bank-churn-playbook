@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- bank-churn-playbook ---------------------------------------------------
+# iCloud-safe virtualenv (see CLAUDE.md)
+.venv.nosync/
+.DS_Store
+
+# Local scratch and engine files
+/scratch/
+*.duckdb
+*.duckdb.wal
+
+# This is a public repo: data files never belong here.
+# The only data allowed is the small synthetic fixture set under fixtures/.
+*.csv
+!fixtures/**/*.csv
+*.parquet
+*.xlsx
+*.xls
+*.xlsb
+*.bak
+*.mdf
+*.ldf
+*.sqlite
+*.pkl
+*.joblib

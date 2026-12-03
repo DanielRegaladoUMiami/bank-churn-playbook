@@ -1,0 +1,36 @@
+[project]
+name = "bank-churn-playbook"
+version = "0.1.0"
+description = "Agent-ready playbook for a retail-bank customer attrition (churn) model: target definition, data contract, tested reference SQL, and phase-gated instructions for coding agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Daniel Regalado" }]
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "duckdb>=1.1",
+    "pyyaml>=6.0",
+]
+
+# This repository is a playbook plus a test harness, not an installable library.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "sqlserver: runs against a live SQL Server instance (see tests/README.md)",
+]
